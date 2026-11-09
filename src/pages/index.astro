@@ -1,0 +1,209 @@
+---
+// Keep the academic homepage independent of the existing blog's visual layout.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Siyuan Liu — Incoming master's student at IPADS, Shanghai Jiao Tong University, interested in system design and emerging computing hardware." />
+    <title>Siyuan Liu | 刘思远</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=stone-03" />
+    <script is:inline>
+      // Apply the saved preference before paint to avoid a light flash.
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.classList.toggle('dark',
+        savedTheme === 'dark' || (savedTheme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches));
+    </script>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-inner">
+        <nav aria-label="Page navigation">
+          <a href="#home">Home</a>
+          <a href="#experience">Experience</a>
+          <a href="#opensource">Open Source</a>
+          <a href="#research">Research</a>
+        </nav>
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" /></svg>
+          <svg class="sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></svg>
+        </button>
+      </div>
+    </div>
+    <main id="home">
+      <header>
+        <h1>Siyuan Liu <span lang="zh-CN">刘思远</span></h1>
+        <nav class="contact-links" aria-label="Contact and links">
+          <a href="mailto:3104959526@qq.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 6 9 7 9-7" /></svg><span>Email</span></a>
+          <a href="https://github.com/sisyphus111"><svg width="16" height="16" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg><span>GitHub</span></a>
+          <button id="wechat-open" class="wechat-button" type="button" aria-label="Show WeChat QR code" aria-haspopup="dialog" aria-controls="wechat-dialog" title="WeChat"><svg width="20" height="20" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M385.2 167.6c6.4 0 12.6.3 18.8 1.1C387.4 90.3 303.3 32 207.7 32 100.5 32 13 104.8 13 197.4c0 53.4 29.3 97.5 77.9 131.6l-19.3 58.6 68-34.1c24.4 4.8 43.8 9.7 68.2 9.7 6.2 0 12.1-.3 18.3-.8-4-12.9-6.2-26.6-6.2-40.8-.1-84.9 72.9-154 165.3-154zm-104.5-52.9c14.5 0 24.2 9.7 24.2 24.4 0 14.5-9.7 24.2-24.2 24.2-14.8 0-29.3-9.7-29.3-24.2.1-14.7 14.6-24.4 29.3-24.4zm-136.4 48.6c-14.5 0-29.3-9.7-29.3-24.2 0-14.8 14.8-24.4 29.3-24.4 14.8 0 24.4 9.7 24.4 24.4 0 14.6-9.6 24.2-24.4 24.2zM563 319.4c0-77.9-77.9-141.3-165.4-141.3-92.7 0-165.4 63.4-165.4 141.3S305 460.7 397.6 460.7c19.3 0 38.9-5.1 58.6-9.9l53.4 29.3-14.8-48.6C534 402.1 563 363.2 563 319.4zm-219.1-24.5c-9.7 0-19.3-9.7-19.3-19.6 0-9.7 9.7-19.3 19.3-19.3 14.8 0 24.4 9.7 24.4 19.3 0 10-9.7 19.6-24.4 19.6zm107.1 0c-9.7 0-19.3-9.7-19.3-19.6 0-9.7 9.7-19.3 19.3-19.3 14.5 0 24.4 9.7 24.4 19.3.1 10-9.9 19.6-24.4 19.6z"/></svg><span>WeChat</span></button>
+        </nav>
+      </header>
+
+      <div class="bio">
+        <p>I am an incoming master’s student at <a class="institution" href="https://ipads.sjtu.edu.cn/"><img src="/icons/ipads.ico" width="16" height="16" alt="" />IPADS</a>,
+          <a class="institution" href="https://www.sjtu.edu.cn/"><img src="/icons/sjtu.png" width="16" height="16" alt="" />Shanghai Jiao Tong University</a>, and am fortunate to be advised by
+          <a href="https://ipads.sjtu.edu.cn/pub/members/rong_chen">Prof. Rong Chen</a>. I am currently exploring how systems can better
+          support different types of computing hardware. Previously, I worked under the guidance of <a href="https://ipads.sjtu.edu.cn/pub/members/xingda_wei">Prof. Xingda Wei</a> on LLM inference
+          and post-training optimization. I also interned at
+          <a class="institution" href="https://seed.bytedance.com/en/"><img src="/icons/seed.ico" width="16" height="16" alt="" />ByteDance Seed</a>, where I developed parallel speculative decoding in <a class="institution" href="https://github.com/sgl-project/sglang"><img src="/icons/sglang.png" width="16" height="16" alt="" />SGLang</a>.</p>
+      </div>
+
+      <div class="education" aria-label="Education at Shanghai Jiao Tong University">
+        <div><span class="date">2027 entry (expected)</span><span>Master’s · IPADS · SJTU</span></div>
+        <div><span class="date">2023–2027 (expected)</span><span>Bachelor’s · Software Engineering, SJTU</span></div>
+      </div>
+
+      <section id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <article>
+          <div class="entry-heading"><h3><a class="institution" href="https://seed.bytedance.com/en/"><img src="/icons/seed.ico" width="16" height="16" alt="" />ByteDance Seed</a></h3><span class="date">2026.03–2026.09</span></div>
+          <p class="venue">LLM Training &amp; Inference Optimization Intern</p>
+          <p>Worked on LLM inference and RL rollout optimization, with a primary focus on
+            developing parallel speculative decoding in SGLang. Also supported inference
+            benchmarking and experiments on asynchronous RL.</p>
+        </article>
+      </section>
+
+      <section id="opensource" aria-labelledby="opensource-heading">
+        <h2 id="opensource-heading">Open Source</h2>
+        <article>
+          <div class="entry-heading"><h3><a class="institution" href="https://github.com/sgl-project/sglang"><img src="/icons/sglang.png" width="16" height="16" alt="" />SGLang</a> · Parallel Speculative Decoding</h3><span class="date">2026</span></div>
+          <p>Developed parallel speculative decoding in SGLang for offline inference and RL rollout,
+            with independently scheduled draft and target engines, flexible M:N deployment,
+            overlap scheduling on both sides, and throughput-aware adaptation of verification lengths.</p>
+          <p>Listed as an initial PR in the <a href="https://github.com/sgl-project/sglang/issues/27462">official roadmap</a>.</p>
+          <div class="entry-links"><a href="https://github.com/sgl-project/sglang/pull/22520">Initial implementation · PR #22520 ↗</a></div>
+        </article>
+      </section>
+
+      <section id="research" aria-labelledby="research-heading">
+        <h2 id="research-heading">Research</h2>
+        <article>
+          <div class="entry-heading"><h3><a href="https://arxiv.org/abs/2511.16193">SpecActor: Fast LLM Post-training via Decoupled and Fastest-of-N Speculation</a></h3><span class="date">2025</span></div>
+          <p class="authors">Rongxin Cheng, Kai Zhou, Xingda Wei, <strong>Siyuan Liu</strong>, Mingcong Han,
+            Mingjing Ai, Yeju Zhou, Baoquan Zhong, Wencong Xiao, Rong Chen, Haibo Chen</p>
+          <p class="venue">arXiv preprint</p>
+          <div class="entry-links"><a href="https://arxiv.org/abs/2511.16193">Paper ↗</a></div>
+        </article>
+      </section>
+
+    </main>
+    <dialog id="wechat-dialog" aria-label="WeChat QR code">
+      <div class="wechat-panel">
+        <button id="wechat-close" class="wechat-close" type="button" aria-label="Close WeChat QR code" autofocus>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+        <img src="/images/wechat-qr.jpg" alt="Scan this QR code in WeChat to add Siyuan Liu" width="803" height="1024" />
+      </div>
+    </dialog>
+    <script>
+      const wechat = document.querySelector<HTMLDialogElement>('#wechat-dialog')!;
+      document.querySelector('#wechat-open')!.addEventListener('click', () => wechat.showModal());
+      document.querySelector('#wechat-close')!.addEventListener('click', () => wechat.close());
+      wechat.addEventListener('click', (event) => {
+        if (event.target === wechat) wechat.close();
+      });
+
+      const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      let preference: string | null = null;
+      try { preference = localStorage.getItem('theme'); } catch {}
+      const applyTheme = (dark: boolean) => {
+        document.documentElement.classList.toggle('dark', dark);
+        toggle.setAttribute('aria-pressed', String(dark));
+        toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      };
+      applyTheme(document.documentElement.classList.contains('dark'));
+      toggle.addEventListener('click', () => {
+        const dark = !document.documentElement.classList.contains('dark');
+        preference = dark ? 'dark' : 'light';
+        applyTheme(dark);
+        // Theme switching still works if browser storage is unavailable.
+        try { localStorage.setItem('theme', preference); } catch {}
+      });
+      systemTheme.addEventListener('change', (event) => {
+        if (preference !== 'light' && preference !== 'dark') applyTheme(event.matches);
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(:root) { color-scheme: light; --background: #fff; --text: #3d434a; --heading: #252d35; --muted: #69737d; --link: #2b6388; --border: #e6e9ec; }
+  :global(html.dark) { color-scheme: dark; --background: #181c20; --text: #cbd1d7; --heading: #edf0f3; --muted: #a0aab4; --link: #8ebddc; --border: #333a42; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--background); }
+  .topbar-inner { max-width: 832px; margin: 0 auto; min-height: 62px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .topbar nav { gap: 24px; }
+  .topbar nav a { color: var(--muted); white-space: nowrap; }
+  .topbar nav a:hover { color: var(--link); }
+  #theme-toggle { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+  #theme-toggle:hover { background: var(--border); color: var(--heading); }
+  #theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+  .sun { display: none; }
+  :global(html.dark) .sun { display: block; }
+  :global(html.dark) .moon { display: none; }
+  @media (max-width: 904px) { .topbar-inner { margin: 0 36px; } }
+  @media (max-width: 640px) { .topbar-inner { margin: 0 24px; min-height: 56px; } .topbar nav { gap: 14px; font-size: 12px; } }
+  @media (max-width: 360px) { .topbar nav { gap: 9px; font-size: 11px; } }
+
+  :global(*) { box-sizing: border-box; }
+  :global(html) { background: var(--background); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+  :global(body) { margin: 0; font-size: 15px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+  main { max-width: 904px; margin: 0 auto; padding: 38px 36px 28px; scroll-margin-top: 82px; }
+  header { margin-bottom: 28px; }
+  h1 { color: var(--heading); font-size: 36px; font-weight: 650; letter-spacing: -1.2px; line-height: 1.25; margin: 0 0 10px; }
+  h1 span { font-size: 23px; font-weight: 400; letter-spacing: 1px; margin-left: 13px; color: var(--muted); }
+  nav { display: flex; gap: 13px; align-items: center; font-size: 13px; }
+  .contact-links { gap: 20px; flex-wrap: wrap; }
+  .contact-links a, .contact-links .wechat-button { display: inline-flex; align-items: center; gap: 6px; }
+  .contact-links svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .contact-links a:hover, .contact-links .wechat-button:hover { color: var(--heading); text-decoration: none; }
+  a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
+  .wechat-button { display: inline-flex; align-items: center; border: 0; padding: 0; background: transparent; color: var(--link); font: inherit; cursor: pointer; }
+  .wechat-button:focus-visible, .wechat-close:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+  #wechat-dialog { width: min(360px, calc(100vw - 40px)); max-height: calc(100dvh - 40px); padding: 0; border: 0; border-radius: 12px; background: #fff; overflow: auto; }
+  #wechat-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+  .wechat-panel { position: relative; padding: 12px; }
+  .wechat-panel img { display: block; width: 100%; height: auto; }
+  .wechat-close { position: absolute; top: 9px; right: 9px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #69737d; cursor: pointer; }
+  .wechat-close:hover { background: #f0f1f2; }
+  .institution { display: inline-flex; align-items: baseline; gap: 5px; }
+  .institution img { align-self: center; object-fit: contain; flex-shrink: 0; }
+  :global(html.dark) .institution img { background: #fff; border-radius: 3px; padding: 1px; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+  p { margin: 0 0 12px; }
+  strong { font-weight: 600; color: var(--heading); }
+  .bio p:last-child { margin-bottom: 0; }
+  .education { margin: 22px 0 32px; padding-left: 15px; border-left: 2px solid var(--border); font-size: 12px; line-height: 1.65; color: var(--muted); }
+  .education > div { display: grid; grid-template-columns: 151px 1fr; gap: 12px; }
+  .education > div + div { margin-top: 5px; }
+  .education .date { font-size: inherit; }
+  section { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--border); padding: 25px 0 26px; scroll-margin-top: 80px; }
+  h2 { color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.6; margin: 2px 0 0; }
+  h3 { font-size: 15px; font-weight: 650; line-height: 1.5; margin: 0; color: var(--heading); }
+  .entry-heading { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 7px; }
+  .date { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  article { min-width: 0; font-size: 14px; line-height: 1.75; }
+  article > p { margin-bottom: 8px; }
+  article > p:last-child { margin-bottom: 0; }
+  .venue { font-size: 12px; color: var(--muted); margin-top: -3px; margin-bottom: 12px; }
+  .authors { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0 0 8px; }
+  .authors strong { font-weight: 600; color: var(--heading); }
+  .entry-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 16px; font-size: 12px; }
+  #research .venue { display: inline; margin: 0 15px 0 0; font-style: italic; }
+  #research .entry-links { display: inline-flex; }
+  @media (max-width: 640px) {
+    main { padding: 32px 24px 24px; }
+    h1 { font-size: 31px; }
+    h1 span { font-size: 21px; margin-left: 8px; }
+    section { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 22px 0; }
+    h2 { margin: 0; }
+    .entry-heading { gap: 4px 12px; flex-wrap: wrap; }
+    .education > div { grid-template-columns: 1fr; gap: 1px; }
+    .education > div + div { margin-top: 9px; }
+  }
+</style>
